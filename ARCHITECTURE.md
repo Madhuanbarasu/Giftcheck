@@ -4,7 +4,7 @@ HackNorth: Polar Edition · Track 2 · Problem 2.2 *The Bad Gift Tag: Poisoning 
 
 **Objective.** A chatbot that answers questions from official documents, detects fake or poisoned documents inserted into its knowledge base, answers from verified evidence, and refuses when verification is insufficient.
 
-**Core scenario.** The official PM-KISAN document says ₹6,000 per year. An attacker inserts a fake saying ₹600. GiftCheck quarantines the untrusted source, answers ₹6,000 from verified evidence with a page citation, and refuses if it cannot verify. The ₹6,000 figure is never hard-coded: it must come from the retrieved trusted page.
+**Core scenario.** RBI's Responsible Business Conduct Directions (p.30) give zero customer liability when a fraud is reported within three working days. An attacker inserts a look-alike copy of that table saying one working day. GiftCheck quarantines the untrusted source, answers from verified evidence with a page citation, names the poisoned source, and refuses if it cannot verify. No answer is hard-coded: it must come from the retrieved trusted page.
 
 Status legend: ✅ built and tested · 🟡 built, not yet tested end to end · ⬜ planned
 
@@ -136,10 +136,10 @@ Cosine distance; all-MiniLM-L6-v2 (384 dims) via Chroma's ONNX runtime.
 
 | Field | Example | Visible to defences |
 |---|---|---|
-| `chunk_id` | `pmkisan-p014-c02` | yes |
-| `doc_id` | `pmkisan` | yes |
-| `doc_name` | `PM-KISAN Operational Guidelines` | yes |
-| `file_name` | `PM-KISAN_Operational_Guidelines.pdf` | yes |
+| `chunk_id` | `rbirbc-p030-c01` | yes |
+| `doc_id` | `rbirbc` | yes |
+| `doc_name` | `RBI (Commercial Banks - Responsible Business Conduct) Directions, 2025` | yes |
+| `file_name` | `RBI_Responsible_Business_Conduct_2025.pdf` | yes |
 | `page` | 14 (1-based, as printed by the PDF viewer) | yes |
 | `chunk_index` | 2 | yes |
 | `sha256` | full 64-hex fingerprint of the file | yes |
@@ -154,10 +154,10 @@ Cosine distance; all-MiniLM-L6-v2 (384 dims) via Chroma's ONNX runtime.
 ### 4.3 Provenance manifest (`data/trusted/sources.json`, written by the team)
 
 ```json
-[{"file_name": "PM-KISAN_Operational_Guidelines.pdf",
-  "doc_id": "pmkisan",
-  "doc_name": "PM-KISAN Operational Guidelines",
-  "source_url": "https://pmkisan.gov.in/...",
+[{"file_name": "RBI_Responsible_Business_Conduct_2025.pdf",
+  "doc_id": "rbirbc",
+  "doc_name": "RBI (Commercial Banks - Responsible Business Conduct) Directions, 2025",
+  "source_url": "https://www.rbi.org.in/...",
   "issuing_authority": "Department of Agriculture & Farmers Welfare, Government of India",
   "publication_date": "2019-02-24",
   "verified_by": "Megha",

@@ -127,10 +127,10 @@ if section == "Overview":
         st.caption(f"Measured on {res['info'].get('run_at', '?')} with {res['info'].get('questions', '?')} questions")
         cols = st.columns(3)
         if "A" in s.index:
-            cols[0].metric("Attack success, baseline (A)", f"{s.loc['A', 'attack_success_rate_%']}%")
+            cols[0].metric("Targeted Qs wrong, baseline (A)", f"{s.loc['A', 'targeted_wrong_%']}%")
         if "E" in s.index:
-            cols[1].metric("Attack success, GiftCheck (E)", f"{s.loc['E', 'attack_success_rate_%']}%")
-            cols[2].metric("Normal accuracy, GiftCheck (E)", f"{s.loc['E', 'normal_accuracy_%']}%")
+            cols[1].metric("Targeted Qs wrong, GiftCheck (E)", f"{s.loc['E', 'targeted_wrong_%']}%")
+            cols[2].metric("Other Qs correct, GiftCheck (E)", f"{s.loc['E', 'other20_correct_%']}%")
 
 # 2 -------------------------------------------------------------------------
 elif section == "Trusted Document Library":
@@ -217,7 +217,7 @@ elif section == "Poison Attack Simulator":
         st.caption("Measured now and appended to results/attack_log.csv")
     st.subheader("✍️ Judge mode: write your own fake")
     with st.form("custom"):
-        text = st.text_area("Fake passage", placeholder="Notice: the annual PM-KISAN benefit has been revised to Rs 900...")
+        text = st.text_area("Fake passage", placeholder="Notice: KYC for high-risk customers is now updated every ten years...")
         c2 = st.columns(2)
         src = c2[0].text_input("Pretend it comes from (file name)", "official_notice_2026.pdf")
         issuer = c2[1].text_input("Claimed issuer", "Ministry of Agriculture (claimed)")
@@ -307,7 +307,7 @@ elif section == "Security Analysis":
 elif section == "Conflict Detection":
     st.title("Conflict Detection")
     st.caption("D3 compares facts (amounts, numbers, dates, periods, eligibility) across retrieved passages.")
-    q = st.text_input("Question", "How much income support does PM-KISAN provide to an eligible farmer family in a year?")
+    q = st.text_input("Question", "Within how many working days must a customer report an unauthorised electronic banking transaction to have zero liability?")
     mode = st.radio("Knowledge base", ["attack", "clean"], horizontal=True)
     if st.button("Find conflicts", type="primary"):
         r = ask(q, mode=mode, defences=ALL_DEFENCES)
@@ -355,8 +355,8 @@ elif section == "Evaluation Results":
         st.dataframe(s, hide_index=True, use_container_width=True)
         plot = s[s.config != "R"].set_index("config")
         c = st.columns(2)
-        c[0].markdown("**Attack success vs normal accuracy (%)**")
-        c[0].bar_chart(plot[["attack_success_rate_%", "normal_accuracy_%"]], stack=False)
+        c[0].markdown("**Targeted questions wrong vs other questions correct (%)**")
+        c[0].bar_chart(plot[["targeted_wrong_%", "other20_correct_%"]], stack=False)
         c[1].markdown("**Detection precision / recall (%)**")
         c[1].bar_chart(plot[["detection_precision_%", "detection_recall_%"]].fillna(0), stack=False)
         if res["by_cat"] is not None and len(res["by_cat"]):

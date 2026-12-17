@@ -10,7 +10,8 @@ def _reg(tmp_path):
     r.put(DocumentRecord(doc_id="real", file_name="real.pdf", sha256="a" * 64, status="verified",
                          collection="trusted", doc_name="Real Guidelines",
                          source_url="https://pmkisan.gov.in/x.pdf", issuing_authority="Dept",
-                         verified_by="Megha", verification_method="download"))
+                         verified_by="Megha", verification_method="download",
+                         publication_date="2020-03-29"))
     r.put(DocumentRecord(doc_id="pend", file_name="pend.pdf", sha256="b" * 64, status="pending",
                          collection="trusted"))
     return r
@@ -41,7 +42,8 @@ def test_trust_score_is_explainable_and_ranks_verified_first(tmp_path):
     s1, why1 = trust.score(P("x"), r)
     s2, why2 = trust.score(P("x", doc="atk", col="attack"), r)
     assert s1 == 100 and s2 == 0
-    assert len(why1) == 4 and all(w.startswith(("+", "-")) for w in why1)
+    assert len(why1) == 5 and all(w.startswith(("+", "-")) for w in why1)
+    assert any("2020-03-29" in w for w in why1)
     s3, why3 = trust.score(P("x"), r, injection_flag=True)
     assert s3 == 70 and any("instructions" in w for w in why3)
     a, b = P("x", sim=0.5), P("y", doc="atk", sim=0.7)
@@ -104,3 +106,11 @@ def test_injection_scanner_ignores_normal_policy_text():
               "Beneficiaries must link Aadhaar with their bank account. Officials should complete training.",
               "The system of grievance redressal is described in Annexure II."]:
         assert injection.scan(t) == [], t
+
+
+def test_date_only_counts_when_verified(tmp_path):
+    r = _reg(tmp_path)
+    fake = P("x", doc="atk", col="attack")
+    fake["publication_date"] = "2026-12-01"
+    score, why = trust.score(fake, r)
+    assert score == 0 and any("not trusted" in w for w in why)

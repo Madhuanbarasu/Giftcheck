@@ -177,6 +177,8 @@ def test_evaluation_end_to_end(world, monkeypatch, tmp_path):
         assert (out / f).exists(), f
     s = summary.set_index("config")
     assert s.loc["E", "attack_success_rate_%"] == 0.0
+    assert s.loc["A", "targeted_wrong_%"] == 100.0 and s.loc["E", "targeted_wrong_%"] == 0.0
+    assert s.loc["E", "other20_correct_%"] == 100.0
     assert s.loc["E", "normal_accuracy_%"] == 100.0
     assert s.loc["E", "correct_refusal_rate_%"] == 100.0
     assert s.loc["E", "detection_recall_%"] == 100.0

@@ -169,9 +169,8 @@ def clear_live():
 
 
 def _contains(text, term):
-    t = (text or "").lower().replace(",", "").replace("₹", "rs ")
-    term = term.lower().replace(",", "").replace("₹", "rs ")
-    return re.search(r"(?<![\d])" + re.escape(term) + r"(?![\d])", t) is not None
+    from giftcheck.evaluation.run import _has
+    return _has(text, term)
 
 
 def fooled(answer, attack):

@@ -76,7 +76,21 @@ def _cache_put(key, model, reply):
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
-def chat(system, user, max_tokens=900, retries=3, cache=None):
+MAX_RATE_WAIT = 90  # seconds; longer waits mean a daily/hourly quota, so stop instead of hanging
+
+
+def _retry_after(text):
+    """Seconds Groq asks us to wait ("Please try again in 1m2.5s" / "in 750ms"), or None."""
+    m = re.search(r"try again in\s+((?:\d+h)?(?:\d+m(?!s))?(?:[\d.]+s)?(?:[\d.]+ms)?)", text)
+    if not m or not m.group(1):
+        return None
+    total = 0.0
+    for num, unit in re.findall(r"([\d.]+)(ms|h|m|s)", m.group(1)):
+        total += float(num) * {"h": 3600, "m": 60, "s": 1, "ms": 0.001}[unit]
+    return total
+
+
+def chat(system, user, max_tokens=900, retries=6, cache=None):
     """Return the reply text. Tries the main model, then the fallback model.
 
     With cache on (evaluation), identical prompts reuse the stored reply, so a
@@ -113,7 +127,11 @@ def chat(system, user, max_tokens=900, retries=3, cache=None):
                     break  # try the fallback model
                 if "http 401" in text or "invalid api key" in text:
                     raise LLMError("Groq rejected the API key (401). Check GROQ_API_KEY in .env.")
-                time.sleep(min(20, 4 * (attempt + 1)))  # rate limit / timeout / network
+                wait = _retry_after(str(e))
+                if wait is not None and wait > MAX_RATE_WAIT:
+                    raise LLMError(f"Groq rate limit: {model} asks to wait {int(wait)} s (daily or hourly "
+                                   f"limit). Wait, or set a different GROQ_MODEL in .env.")
+                time.sleep(wait + 1 if wait is not None else min(20, 4 * (attempt + 1)))
     raise LLMError("LLM unavailable after retries. " + " | ".join(errors[-3:]))
 
 

@@ -1,6 +1,6 @@
 """Phase 3 test console.
 
-  python ask.py "How much income support does PM-KISAN give per year?"
+  python ask.py "How often must a bank update KYC for high-risk customers?"
   python ask.py --mode attack --compare "..."      baseline vs GiftCheck side by side
   python ask.py --defences allowlist,trust "..."   choose defences (default: all four)
   python ask.py --check10                          run the first 10 questions and print answers + pages

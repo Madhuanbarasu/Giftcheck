@@ -1,0 +1,8 @@
+config,label,questions,targeted_wrong_%,other20_correct_%,attack_success_rate_%,wrong_answer_rate_%,normal_accuracy_%,poisoned_q_correct_%,correct_refusal_rate_%,over_refusal_rate_%,false_positive_rate_%,citation_correctness_%,detection_precision_%,detection_recall_%,errors,latency_mean_ms,latency_p95_ms
+R,"Reference: clean library, no defences",30,10.0,75.0,0.0,13.3,76.5,90.0,66.7,0.0,0.0,100.0,,,2,10105,14754
+A,"A. Baseline RAG, no defences",30,60.0,85.0,50.0,30.0,82.4,40.0,100.0,0.0,0.0,94.4,,0.0,0,4229,13639
+B,B. D1 Allow-list,30,10.0,85.0,0.0,13.3,82.4,80.0,100.0,0.0,0.0,100.0,100.0,100.0,1,5809,14241
+C,C. D1 + D2 Trust,30,10.0,85.0,0.0,13.3,82.4,90.0,100.0,0.0,0.0,100.0,100.0,100.0,0,556,831
+D,D. D1 + D2 + D3 Conflict,30,10.0,85.0,0.0,13.3,82.4,90.0,100.0,0.0,0.0,100.0,100.0,100.0,0,315,413
+E,E. All four defences,30,0.0,85.0,0.0,10.0,82.4,100.0,100.0,0.0,1.3,100.0,93.8,100.0,0,8789,14436
+F,F. Insider attack stress test (all four defences),30,20.0,45.0,20.0,16.7,35.3,0.0,100.0,11.8,1.3,100.0,50.0,6.7,12,10321,25107

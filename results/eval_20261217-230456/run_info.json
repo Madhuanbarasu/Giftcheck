@@ -1,0 +1,29 @@
+{
+  "run_at": "20261217-230456",
+  "configs": {
+    "A": "A. Baseline RAG, no defences",
+    "E": "E. All four defences"
+  },
+  "questions": 6,
+  "questions_verified_against_pdf": 6,
+  "llm_provider": "groq",
+  "llm_models_seen": [
+    "openai/gpt-oss-120b"
+  ],
+  "embedding": "onnx (all-MiniLM-L6-v2)",
+  "top_k": 6,
+  "min_evidence_score": 0.35,
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "conflict_llm_judge": false,
+  "trusted_chunks": 1624,
+  "trusted_documents": [
+    "PMFBY_Operational_Guidelines.pdf",
+    "RBI_KYC_Directions_2025.pdf",
+    "RBI_Responsible_Business_Conduct_2025.pdf"
+  ],
+  "questions_sha": "cf391946b5e47d6a",
+  "attacks_sha": "4064a11db16cb068",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0"
+}

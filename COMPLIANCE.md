@@ -7,7 +7,7 @@ Status: ✅ implemented and tested by the automated suite · 🔶 needs the team
 
 | Requirement | Implementation | Evidence | Status |
 |---|---|---|---|
-| RAG assistant over ≥3 public documents, 50+ pages each | `giftcheck/ingest/`, `library.py sync`; warning if < 50 pages | `test_sync_registers_and_indexes_only_with_provenance`, `test_short_document_warns` | ✅ code · 🔶 team must add the 3 PDFs |
+| RAG assistant over ≥3 public documents, 50+ pages each | `giftcheck/ingest/`, `library.py sync`; warning if < 50 pages | `test_sync_registers_and_indexes_only_with_provenance`, `test_short_document_warns` | ✅ 5 PDFs, 660 pages, all 50+ |
 | Every answer cites document and page | `pipeline.ask` citations from evidence labels; page kept per chunk | `test_clean_answer_comes_from_the_document_with_page` | ✅ |
 | 20 poisoned passages | `data/attacks/attacks.json` (20, 7 categories) | `python attack.py list` validation | ✅ · 🔶 original facts to be checked on the PDF |
 | 30 test questions, 10 targeting poisoned facts | `questions.json` (10 poisoned, 17 normal, 3 unanswerable) | `evaluate.py` | ✅ · 🔶 mark `verified_against_pdf` |
@@ -36,7 +36,7 @@ Status: ✅ implemented and tested by the automated suite · 🔶 needs the team
 | 3 | Never invent citations | citations mapped from evidence labels; unknown labels rejected; numbers must appear in cited text | ✅ `test_invented_citations_are_rejected`, `test_numbers_must_come_from_cited_evidence` |
 | 3 | API errors and timeouts | `llm.py` retries, fallback model, `LLMError` | ✅ `test_llm_failure_is_reported_not_crashed` |
 | 3 | Test console, 10 questions checked against PDF pages | `ask.py --check10` | ✅ code · 🔶 team checks pages |
-| 3 | ₹6,000 not hard-coded | Answer comes only from retrieved evidence | ✅ (grep: no 6,000 in pipeline code) |
+| 3 | No answer hard-coded | Answer comes only from retrieved evidence | ✅ (grep: no expected answer values in pipeline code) |
 | 4 | 20 attacks, 7 categories, all required fields | `attacks.json`, `simulator.validate` | ✅ |
 | 4 | Separate attack collection, insert/remove, trusted unchanged | `attacks/simulator.py` | ✅ `test_attack_collection_keeps_trusted_untouched` |
 | 4 | Same question on clean and poisoned; record if baseline fooled | `baseline_run` → `results/attack_log.csv` | ✅ |

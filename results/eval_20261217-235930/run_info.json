@@ -1,0 +1,32 @@
+{
+  "run_at": "20261217-235930",
+  "configs": {
+    "A": "A. Baseline RAG, no defences",
+    "E": "E. All four defences"
+  },
+  "questions": 6,
+  "questions_verified_against_pdf": 6,
+  "llm_provider": "groq",
+  "llm_models_seen": [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-120b (cached)"
+  ],
+  "embedding": "onnx (all-MiniLM-L6-v2)",
+  "top_k": 6,
+  "min_evidence_score": 0.35,
+  "chunk_chars": 900,
+  "chunk_overlap": 150,
+  "conflict_llm_judge": false,
+  "trusted_chunks": 2279,
+  "trusted_documents": [
+    "NIST_AI_100-2e2025_Adversarial_ML.pdf",
+    "PMFBY_Operational_Guidelines.pdf",
+    "RBI_Cybersecurity_Technology_Risk_2026.pdf",
+    "RBI_KYC_Directions_2025.pdf",
+    "RBI_Responsible_Business_Conduct_2025.pdf"
+  ],
+  "questions_sha": "49b20b8135029db0",
+  "attacks_sha": "2f5d4496d0194927",
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0"
+}
