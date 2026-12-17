@@ -1,0 +1,21 @@
+[
+  {"file_name": "PM-KISAN_Operational_Guidelines.pdf", "doc_id": "pmkisan",
+   "doc_name": "PM-KISAN Operational Guidelines (Revised as on 29.03.2020)",
+   "source_url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf",
+   "issuing_authority": "Department of Agriculture, Cooperation & Farmers' Welfare, Ministry of Agriculture & Farmers' Welfare",
+   "publication_date": "2020-03-29", "verified_by": "Madhu",
+   "verification_method": "Downloaded from pmkisan.gov.in over HTTPS on 17 Dec 2026; cover page checked"},
+   {"file_name": "PMFBY_Operational_Guidelines.pdf", "doc_id": "pmfby",
+   "doc_name": "PMFBY Operational Guidelines 2023 (effective from Kharif 2023)",
+   "source_url": "https://www.icicilombard.com/docs/default-source/assets/marketing/docs/operational_guidelines_pmfby.pdf",
+   "issuing_authority": "Department of Agriculture & Farmers Welfare, Ministry of Agriculture & Farmers Welfare, Government of India",
+   "publication_date": "2023-04-01", "verified_by": "Madhu",
+   "verification_method": "Downloaded over HTTPS on 17 Dec 2026 from ICICI Lombard (an insurer's copy of the government document, not a government site); cover page checked, 213 pages"},
+  {"file_name": "RBI_KYC_Directions_2025.pdf", "doc_id": "rbikyc",
+   "doc_name": "RBI (Commercial Banks - Know Your Customer) Directions, 2025 (updated 27 Nov 2026)",
+   "source_url": "https://rbi.org.in/scripts/BS_ViewMasterDirections.aspx",
+   "issuing_authority": "Reserve Bank of India",
+   "publication_date": "2026-11-27", "verified_by": "Madhu",
+   "verification_method": "Downloaded from the rbi.org.in Master Directions page over HTTPS on 17 Dec 2026"}
+
+]

@@ -1,0 +1,7 @@
+=== PAGE 1 ===
+Polar Field Safety Manual (synthetic sample document for testing only)
+Chapter 1. Cold exposure. Field work must stop when the wind chill falls below minus 40 degrees Celsius. Teams must return to shelter within 1 hour of a stop order.
+Chapter 2. Emergency. In an emergency, activate the satellite beacon and call the station on radio channel 16.
+=== PAGE 2 ===
+Chapter 3. Medical. Medical evacuation requests are approved by the station doctor. The doctor must reply to an evacuation request within 4 hours.
+Chapter 4. Vehicles. Snow vehicles may not carry more than 2 passengers. Vehicle checks are done every morning before use.

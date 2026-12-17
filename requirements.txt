@@ -1,0 +1,12 @@
+chromadb
+pymupdf
+pypdf
+pandas==2.2.3
+openai
+python-dotenv
+streamlit
+matplotlib
+pytest
+# sentence-transformers   optional, needs PyTorch (blocked by Smart App Control on the team laptop)
+fpdf2        # tests only: builds test PDFs in pure Python
+tokenizers==0.21.1   # 1.0.0 is blocked by Windows Smart App Control

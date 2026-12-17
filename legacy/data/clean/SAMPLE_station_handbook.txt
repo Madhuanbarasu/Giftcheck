@@ -1,0 +1,10 @@
+=== PAGE 1 ===
+Aurora Research Station Staff Handbook (synthetic sample document for testing only)
+Section 1. Allowances. Every staff member posted to the station receives a cold-weather allowance of Rs 18,000 per month, paid with the monthly salary. The allowance starts from the date of arrival at the station.
+Section 2. Leave. Staff earn 30 days of paid leave for each full year of service at the station. Unused leave of up to 10 days may be carried forward to the next year.
+=== PAGE 2 ===
+Section 3. Field trips. A field trip may have at most 6 members. Every field trip must include at least one person trained in first aid. The trip leader must file a route plan with the station office before departure.
+Section 4. Communication. Every field team must check in with the station by radio every 3 hours. If a check-in is missed twice in a row, the station starts a search.
+=== PAGE 3 ===
+Section 5. Equipment. Generators must be refuelled when the tank falls to 25 percent. Satellite beacons must be tested every 12 hours while in the field.
+Section 6. Reimbursement. Claims for personal equipment lost in the field must be submitted within 15 days of returning to the station.

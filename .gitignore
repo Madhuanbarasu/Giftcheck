@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+chroma_db/
+db/
+legacy/db/
+data/uploads/
+data/registry.json
+results/llm_cache.jsonl
+results/audit.jsonl
