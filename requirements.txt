@@ -1,12 +1,12 @@
 chromadb
+tokenizers==0.21.1   # 1.0.0 is blocked by Windows Smart App Control
 pymupdf
 pypdf
-pandas==2.2.3
-openai
+pandas==2.2.3   # 3.x is blocked by Windows Smart App Control on our laptop
 python-dotenv
 streamlit
 matplotlib
 pytest
 # sentence-transformers   optional, needs PyTorch (blocked by Smart App Control on the team laptop)
 fpdf2        # tests only: builds test PDFs in pure Python
-tokenizers==0.21.1   # 1.0.0 is blocked by Windows Smart App Control
+openai       # only for the legacy/ prototype; the main app uses the standard library
