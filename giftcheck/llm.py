@@ -45,7 +45,8 @@ def _post(url, headers, payload, timeout):
 def models():
     if config.LLM_PROVIDER == "ollama":
         return [config.OLLAMA_MODEL]
-    return [m for m in (config.GROQ_MODEL, config.GROQ_FALLBACK_MODEL) if m]
+    fallbacks = [m.strip() for m in (config.GROQ_FALLBACK_MODEL or "").split(",")]
+    return [m for m in [config.GROQ_MODEL, *fallbacks] if m]
 
 
 last_model_used = ""
@@ -129,8 +130,8 @@ def chat(system, user, max_tokens=900, retries=6, cache=None):
                     raise LLMError("Groq rejected the API key (401). Check GROQ_API_KEY in .env.")
                 wait = _retry_after(str(e))
                 if wait is not None and wait > MAX_RATE_WAIT:
-                    raise LLMError(f"Groq rate limit: {model} asks to wait {int(wait)} s (daily or hourly "
-                                   f"limit). Wait, or set a different GROQ_MODEL in .env.")
+                    errors.append(f"{model}: rate limit, asks to wait {int(wait)} s (daily or hourly limit)")
+                    break  # try the fallback model instead of waiting
                 time.sleep(wait + 1 if wait is not None else min(20, 4 * (attempt + 1)))
     raise LLMError("LLM unavailable after retries. " + " | ".join(errors[-3:]))
 

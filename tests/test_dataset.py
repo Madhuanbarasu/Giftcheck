@@ -50,3 +50,21 @@ def test_groq_retry_after_parsing():
     assert abs(_retry_after("try again in 750ms") - 0.75) < 1e-6
     assert _retry_after("Please try again in 2h3m4s") == 7384
     assert _retry_after("HTTP 500") is None
+
+
+def test_long_rate_limit_falls_back_to_next_model(monkeypatch):
+    from giftcheck import config, llm
+    calls = []
+
+    def fake_post(url, headers, body, timeout):
+        calls.append(body["model"])
+        if body["model"] == "main":
+            raise RuntimeError("HTTP 429: Rate limit reached. Please try again in 14m24s.")
+        return {"choices": [{"message": {"content": "ok"}}]}
+    monkeypatch.setattr(config, "LLM_PROVIDER", "groq")
+    monkeypatch.setattr(config, "GROQ_MODEL", "main")
+    monkeypatch.setattr(config, "GROQ_FALLBACK_MODEL", "backup")
+    monkeypatch.setattr(llm, "_post", fake_post)
+    monkeypatch.setattr(llm, "_endpoint", lambda: ("u", {}, 5))
+    assert llm.chat("s", "u-fallback-test", cache=False) == "ok"
+    assert calls == ["main", "backup"] and llm.last_model_used == "backup"
